@@ -114,3 +114,16 @@
     requestAnimationFrame(step);
   });
 })();
+
+// Lazy videos: load + play only when near the screen, pause when off-screen
+(function () {
+  var vids = document.querySelectorAll('video[data-lazy-video]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(v) { if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.muted = true; } }
+  function play(v) { load(v); if (reduce) return; var p = v.play && v.play(); if (p && p.catch) p.catch(function () {}); }
+  if (!('IntersectionObserver' in window)) { vids.forEach(play); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) play(e.target); else if (!e.target.paused) e.target.pause(); });
+  }, { rootMargin: '200px 0px' });
+  vids.forEach(function (v) { v.muted = true; v.setAttribute('muted', ''); v.loop = true; io.observe(v); });
+})();

@@ -8,3 +8,12 @@ a.request-more{color:inherit;text-decoration:underline;text-underline-offset:3px
 [data-contact-form] .form-status.ok{color:#1a7f37}
 [data-contact-form] .form-status.err{color:#c62828}
 [data-contact-form] button[disabled]{opacity:.6;cursor:progress}
+
+/* Work Experience timeline: stop the current year being clipped and past years overlapping */
+#experience [data-framer-name="Current"] [data-framer-name="Number"]{overflow:visible!important}
+#experience [data-framer-name="Past"] [data-framer-name="Number"] p{font-size:16px!important}
+/* Readability: nudge light-grey body text up to WCAG AA contrast */
+.c-readable{--framer-text-color:#5f5f5f!important;color:#5f5f5f!important}
+#experience .framer-styles-preset-v6u4y4{--framer-text-color:#666!important}
+/* Videos converted from GIFs keep the same box as the old images */
+video[data-lazy-video]{display:block;background:transparent}
