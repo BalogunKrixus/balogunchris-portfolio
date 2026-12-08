@@ -1,0 +1,10 @@
+/* Small fixes for the static (no-Framer-runtime) build */
+html{scroll-behavior:smooth}
+#experience [data-framer-name="Number"] p{white-space:nowrap}
+.framer-PpfdX{cursor:pointer}
+.framer-PpfdX [data-framer-name="answer"]{transition:opacity .25s ease}
+a.request-more{color:inherit;text-decoration:underline;text-underline-offset:3px}
+[data-contact-form] .form-status{font:500 14px/1.4 "Inter",sans-serif;text-align:center;margin-top:8px;width:100%}
+[data-contact-form] .form-status.ok{color:#1a7f37}
+[data-contact-form] .form-status.err{color:#c62828}
+[data-contact-form] button[disabled]{opacity:.6;cursor:progress}
