@@ -38,3 +38,39 @@ video[data-lazy-video]{display:block;background:transparent}
    clip to reach the slot in the card. */
 @media (max-width: 1453.98px){.framer-985iub .framer-1ngnjri{height:82px!important}}
 @media (max-width: 1199.98px){[data-lanyard-page] .framer-1ngnjri{height:82px!important}}
+/* Flagstone cards */
+.fsd,.fsp{position:absolute;inset:0;border-radius:inherit;overflow:hidden;container-type:size;font-family:"Manrope",sans-serif;letter-spacing:-.02em}
+.fsd{background:#002428}
+.fsd-bg{position:absolute;inset:-8%;width:116%;height:116%;max-width:none;object-fit:cover;animation:fsdrift 16s ease-in-out infinite alternate}
+@keyframes fsdrift{to{transform:translate(-4%,3%) scale(1.08)}}
+.fsd-c{position:absolute;left:50%;top:41%;width:330px;height:186px;margin:-93px 0 0 -165px;zoom:var(--z,1)}
+.fsd-card{position:absolute;inset:26px 0 0;border-radius:14px;background:#fff;border-top:5px solid #45d6d6;box-shadow:0 30px 60px -18px rgba(0,0,0,.55);animation:fscard 9s cubic-bezier(.6,0,.2,1) infinite}
+.fsd-p{position:absolute;font-size:14px;font-weight:600;line-height:1.35;color:#171717;white-space:nowrap;animation:9s cubic-bezier(.6,0,.2,1) infinite;padding:5px 9px;border-radius:8px;box-sizing:border-box}
+.fsd-p small{display:block;font-size:12px;font-weight:500;color:#5a5a5a}
+.fsd-p.p1{left:0;top:0;height:28px;background:#e8ecec;display:flex;gap:6px;align-items:center;border-radius:8px 8px 0 0;font-size:13px;padding:0 14px;animation-name:fs1}
+.fsd-p.p2{left:12px;top:40px;font-size:18px;animation-name:fs2}
+.fsd-p.p3{left:12px;top:76px;animation-name:fs3}
+.fsd-p.p4{left:150px;top:76px;animation-name:fs4}
+.fsd-p.p5{left:12px;top:138px;color:#01707c;animation-name:fs5}
+.fsd-p.p6{right:18px;top:133px;background:#45d6d6;color:#002428;padding:8px 26px;border-radius:6px;animation-name:fs6}
+@keyframes fscard{0%,14%,94%,to{opacity:0;transform:scale(.94)}30%,82%{opacity:1;transform:none}}
+@keyframes fs1{0%,10%,98%,to{transform:translate(-66px,-26px);border-radius:8px}30%,82%{transform:none}}
+@keyframes fs2{0%,10%,98%,to{transform:translate(176px,-46px);background:#fff}30%,82%{transform:none;background:#fff0}}
+@keyframes fs3{0%,10%,98%,to{transform:translate(-78px,6px);background:#fff}30%,82%{transform:none;background:#fff0}}
+@keyframes fs4{0%,10%,98%,to{transform:translate(118px,2px);background:#fff}30%,82%{transform:none;background:#fff0}}
+@keyframes fs5{0%,10%,98%,to{transform:translate(-30px,34px);background:#fff}30%,82%{transform:none;background:#fff0}}
+@keyframes fs6{0%,10%,98%,to{transform:translate(44px,36px)}30%,82%{transform:none}}
+.fsp{background:#45d6d6}
+.fsp-ph{--w:min(35cqw,216px);position:absolute;width:var(--w);left:50%;top:9%;margin-left:calc(var(--w)/-2);padding:calc(var(--w)*.028);border-radius:calc(var(--w)*.16);background:#0b0f10;box-shadow:0 26px 50px -16px rgba(0,36,40,.55);animation:fsfloat 7s ease-in-out infinite alternate}
+.fsp-s{display:grid;border-radius:calc(var(--w)*.134);overflow:hidden}
+.fsp-s img{grid-area:1/1;display:block;width:100%;height:auto}
+.fsp-ph.a,.fsp-ph.c{--w:min(29cqw,180px);top:20%}
+.fsp-ph.a{margin-left:calc(var(--w)*-1.72)}.fsp-ph.c{margin-left:calc(var(--w)*.72)}
+.fsp-ph.a{animation-delay:-3s}.fsp-ph.c{animation-delay:-5s}
+@keyframes fsfloat{from{transform:translateY(5px)}to{transform:translateY(-5px)}}
+.fsp-ph.b img{opacity:0;animation:fsswap 16s infinite}
+.fsp-ph.b img:first-child{opacity:1}
+.fsp-ph.b img:nth-child(2){animation-delay:-12s}.fsp-ph.b img:nth-child(3){animation-delay:-8s}.fsp-ph.b img:nth-child(4){animation-delay:-4s}
+@keyframes fsswap{0%{opacity:0;z-index:2}4%{opacity:1;z-index:2}24%{opacity:1;z-index:1}29.900%{opacity:1;z-index:1}30%,to{opacity:0;z-index:0}}
+@media (max-width:609.98px){.fsd-c{--z:.72}}
+@media (prefers-reduced-motion:reduce){.fsd *,.fsp *{animation:none!important}}
