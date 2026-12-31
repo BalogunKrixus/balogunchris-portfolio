@@ -141,3 +141,10 @@
     if (!document.hidden) { document.removeEventListener('visibilitychange', f); replay(); }
   });
 })();
+
+// Flagstone cover animations run only while they are on screen, and start from the beginning
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); }); }, { threshold: .25 });
+  document.querySelectorAll('.fsd, .fsp').forEach(function (el) { el.classList.add('off'); io.observe(el); });
+})();
