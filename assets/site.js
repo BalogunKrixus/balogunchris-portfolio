@@ -146,5 +146,12 @@
 (function () {
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('off', !e.isIntersecting); }); }, { threshold: .25 });
-  document.querySelectorAll('.fsd, .fsp').forEach(function (el) { el.classList.add('off'); io.observe(el); });
+  document.querySelectorAll('.fsd, .fsp, .mt-m, .mt-s').forEach(function (el) { el.classList.add('off'); io.observe(el); });
+})();
+
+// Testimonial: the key words are marked one by one when the quote comes into view
+(function () {
+  var w = document.getElementById('words'); if (!w || !('IntersectionObserver' in window)) return;
+  w.classList.add('js-w');
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { w.classList.add('in'); o.disconnect(); } }, { threshold: .4 }).observe(w.querySelector('.tm-q'));
 })();
