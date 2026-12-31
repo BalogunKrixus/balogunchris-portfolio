@@ -1,6 +1,6 @@
 # balogunchris.com
 
-Portfolio site of Christopher Balogun, Senior UX / Product Designer.
+Portfolio site of Christopher Balogun, Senior Product Designer.
 
 A plain static site (HTML, CSS, a little JavaScript) hosted on GitHub Pages at
 https://www.balogunchris.com. No build step: edit the files and push to `main`.
