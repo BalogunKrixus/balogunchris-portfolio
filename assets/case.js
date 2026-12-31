@@ -33,11 +33,11 @@
   // Follow a colour through the three token layers
   var tk = root.querySelector('.tk');
   if (tk) {
-    var S = { 20: ['c4f2f2', 'cfe0fb', 'f6dcee'], 40: ['45d6d6', '6ea4f4', 'e58cc6'], 60: ['01818f', '1f5fc4', 'a83284'], 90: ['002428', '08203f', '33091f'] };
+    var S = { 20: ['c4f2f2', 'cfe0fb', 'f6dcee'], 40: ['45d6d6', '6ea4f4', 'e58cc6'], 60: ['01818f', '1f5fc4', 'a83284'], 70: ['004a53', '123f86', '6f1f58'], 90: ['002428', '08203f', '33091f'] };
     var B = [['Flagstone', 'flagstone/turquoise'], ['Harbour', 'harbour/blue'], ['Orchard', 'orchard/plum']];
     var P = [
       { c: 'background/color/default/button/filled/primary/enabled', l: 40, d: 40, k: 'fill', txt: 'Add funds' },
-      { c: 'background/color/default/button/filled/secondary/enabled', l: 60, d: 40, k: 'fill', txt: 'Explore rates' },
+      { c: 'background/color/default/button/filled/info/enabled', l: 70, d: 40, k: 'fill', txt: 'Explore rates', th: ['color/surface/on surface light/status/info/40', 'color/surface/on surface dark/status/info/40'] },
       { c: 'border/color/default/button/outlined/primary/enabled', l: 60, d: 40, k: 'line', txt: 'Withdraw' },
       { c: 'border/color/default/input/error', l: '9c3b26', d: 'd67f78', k: 'err', th: ['color/surface/on surface light/status/negative/40', 'color/surface/on surface dark/status/negative/40'], g: ['color/red/60', 'color/red/40'] }
     ];
@@ -51,7 +51,7 @@
       out.style.background = md ? '#' + S[90][br] : '#fff'; out.style.color = md ? '#fff' : '#171717';
       out.innerHTML = p.k === 'err'
         ? '<div class="fld"><b>Amount</b><span style="border-color:' + h + ';background:' + (md ? '#' + S[90][br] : '#fff') + '">£ 0.50</span><em style="color:' + h + '">Enter an amount of £1 or more</em></div>'
-        : '<span class="b" style="' + (p.k === 'fill' ? 'background:' + h + ';color:' + (step === 60 ? '#fff' : '#002428') : 'border-color:' + h + ';color:' + h) + '">' + p.txt + '</span>';
+        : '<span class="b" style="' + (p.k === 'fill' ? 'background:' + h + ';color:' + (step >= 60 ? '#fff' : '#000') : 'border-color:' + h + ';color:' + h) + '">' + p.txt + '</span>';
       picks.forEach(function (b, i) { var q = P[i], s = b.querySelector('.sw'), c = hex(q); s.style.background = q.k === 'fill' ? c : 'transparent'; s.style.border = '3px solid ' + c; });
       if (anim && !reduce) { runEl.classList.remove('go'); void runEl.offsetWidth; runEl.classList.add('go'); }
     };
@@ -80,7 +80,7 @@
   var sf = root.querySelector('.sf');
   if (sf) group($('[data-seg=surface] button'), function (i) {
     sf.classList.toggle('dark', i === 1); var c = sf.querySelector('[data-auto]'); c.classList.toggle('li', !i); c.classList.toggle('da', !!i);
-    var b = c.querySelector('.b'); b.style.background = i ? '#45d6d6' : '#01818f'; b.style.color = i ? '#002428' : '#fff';
+    var b = c.querySelector('.b'); b.style.borderColor = b.style.color = i ? '#45d6d6' : '#01818f';
   });
 
   // Component levels on a real screen
