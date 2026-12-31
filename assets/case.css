@@ -190,6 +190,16 @@ figure.cs-media.sm{width:min(860px,100% - 40px)}
 .chg-out .diff{font:500 16px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 20px;overflow-wrap:anywhere}
 .chg-out ol{display:grid;gap:10px;counter-reset:a}.chg-out ol li{display:flex;gap:14px;font-size:16px;line-height:1.45}.chg-out ol li:before{counter-increment:a;content:counter(a);flex:none;width:26px;height:26px;border-radius:50%;background:#45d6d6;color:#002428;font-size:14px;font-weight:700;display:grid;place-items:center}
 
+.bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bd>div{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bd figure{background:#eef2f2;border-radius:30px;padding:22px;flex:1 0 auto;display:flex;flex-direction:column}
+.bd figcaption{font-size:15px;font-weight:600;line-height:1.3;margin-bottom:18px}
+.bd figure>div{display:flex;gap:12px;margin:auto 0}
+.bd .cl{flex-direction:column;align-items:center}.bd .rw{flex-wrap:wrap;gap:8px;align-items:center}.bd .gp{align-items:flex-start;gap:2px}
+.bd img{width:calc(var(--n)*var(--k,.8)*1px);max-width:100%;height:auto}
+.bd .cl:not(.gp) img{width:100%;max-width:min(100%,var(--n)*1px)}
+.bd .fl0{margin-left:-14px!important;margin-right:-14px!important}
+
 /* flagstone product page */
 .shots{display:flex;gap:14px;width:100%;overflow:hidden}
 .shots .tr{display:flex;gap:14px;flex:none;animation:mq 70s linear infinite}
@@ -222,6 +232,7 @@ figure.cs-media.sm{width:min(860px,100% - 40px)}
  .map{grid-template-columns:repeat(2,1fr)}
  .tk-grid{grid-template-columns:1fr}.tk-pick{grid-template-columns:repeat(2,1fr)}
 }
+@media (max-width:1180px){.bd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
  .cs{gap:96px;font-size:17px}
  .cs h2{font-size:31px}.cs-part h2{font-size:44px}.cs-part{margin-bottom:-36px;padding-top:40px}
@@ -255,5 +266,6 @@ figure.cs-media.sm{width:min(860px,100% - 40px)}
  .cs-table thead{display:none}.cs-table tr{display:block;padding:18px 0;border-bottom:1px solid var(--line)}.cs-table th,.cs-table td{display:block;border:0;padding:0 0 8px}.cs-table td:before{content:attr(data-l);display:block;color:var(--ink);font-weight:600;font-size:15px}
  .cs-table tbody th{font-size:19px;padding-bottom:10px}
 }
+@media (max-width:600px){.bd{grid-template-columns:minmax(0,1fr)}.bd .xs{display:none}.bd{--k:.88}.bd figure{border-radius:26px}}
 @media (max-width:520px){.map{grid-template-columns:1fr}.cs-hero .ph{--pw:172px}}
 @media (prefers-reduced-motion:reduce){.cs *,.cs *:before,.cs *:after{animation:none!important;transition:none!important}.shots,.docw .win{overflow:auto}}
