@@ -127,3 +127,17 @@
   }, { rootMargin: '200px 0px' });
   vids.forEach(function (v) { v.muted = true; v.setAttribute('muted', ''); v.loop = true; io.observe(v); });
 })();
+
+// ID card swing: a fresh load swings by itself. Replay it as well when the page comes back
+// through the Back button, or when a page opened in a background tab is first looked at.
+(function () {
+  function replay() {
+    document.querySelectorAll('.framer-985iub, .framer-985iub>.framer-131vpds, [data-lanyard-page] main aside').forEach(function (el) {
+      if (el.getAnimations) el.getAnimations().forEach(function (a) { a.cancel(); a.play(); });
+    });
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) replay(); });
+  if (document.hidden) document.addEventListener('visibilitychange', function f() {
+    if (!document.hidden) { document.removeEventListener('visibilitychange', f); replay(); }
+  });
+})();
